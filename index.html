@@ -49,6 +49,8 @@
   summary{font-weight:600;cursor:pointer;min-height:44px;display:flex;align-items:center}
   summary::before{content:"＋";margin-right:8px;font-weight:700}
   details[open] summary::before{content:"－"}
+  .partilhar{width:15px;height:18px;vertical-align:-3px;margin:0 1px}
+  #barra+details{margin-top:6px}
   ul,ol{margin:0 0 12px;padding-left:22px} li{margin:5px 0}
   .regua{display:flex;align-items:center;gap:12px;margin:6px 0 4px}
   .regua input{flex:1;min-width:0;height:44px;accent-color:#7A5B26}
@@ -84,6 +86,15 @@
       <button id="semOculos" type="button" disabled>Jogar sem óculos</button>
     </div>
     <p id="estadoCarga" role="status">A preparar a oficina…</p>
+    <details id="barra" hidden>
+      <summary>Tirar a barra do Safari</summary>
+      <ol>
+        <li>Toca em <b>Partilhar</b> <svg class="partilhar" viewBox="0 0 20 24" aria-hidden="true"><path d="M6.5 9H3v13h14V9h-3.500M10 15.500V2M5.800 6 10 1.800 14.200 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>. Se não vires este botão, toca primeiro em <b>•••</b>.</li>
+        <li>Escolhe <b>Adicionar ao ecrã principal</b> e depois <b>Adicionar</b>.</li>
+        <li>Fecha esta página e abre o jogo pelo ícone <b>Oficina VR</b>.</li>
+      </ol>
+      <p>Assim a imagem ocupa o ecrã todo e fica alinhada com as lentes.</p>
+    </details>
     <details>
       <summary>Ajustes e conselhos para os adultos</summary>
       <label for="lentes">Distância entre as lentes dos óculos. Se a imagem aparecer a dobrar, experimenta outro valor.</label>
@@ -1549,6 +1560,8 @@ function sair() {
   $('menu').hidden = false; $('sair').hidden = $('meio').hidden = $('rodar').hidden = true;
   if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(() => {});
 }
+// No Safari do iPhone uma página não consegue esconder a barra: o menu explica como abrir o jogo pelo ícone do ecrã principal.
+$('barra').hidden = !(/iPhone|iPod/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS|OPT\/|GSA\//.test(navigator.userAgent) && navigator.standalone !== true && !(window.matchMedia && matchMedia('(display-mode: standalone)').matches));
 $('comOculos').addEventListener('click', () => comecar(true)); $('semOculos').addEventListener('click', () => comecar(false));
 $('tentarSensores').addEventListener('click', () => { $('sensores').hidden = true; $('menu').hidden = false; comecar(querOculos); });
 $('jogarDedo').addEventListener('click', () => { Som.ativar(); preparar(false, false); });
